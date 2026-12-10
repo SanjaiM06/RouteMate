@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block body %}{% include "admin/nav.html" %}
+<nav class="tabs"><a href="{{ url_for('admin.bookings') }}">{% if view != 'demo' %}<b>Real bookings</b>{% else %}Real bookings{% endif %}</a><a href="{{ url_for('admin.bookings', view='demo') }}">{% if view == 'demo' %}<b>Demo bookings</b>{% else %}Demo bookings{% endif %}</a></nav>
+<form class="filters"><input type="hidden" name="view" value="{{ view }}"><input name="q" value="{{ q }}" placeholder="PNR, email or phone"><button class="btn small">Search</button></form>
+<div class="card scroll"><table><tr><th>PNR</th><th>Contact</th><th>Journey</th><th>Seats</th><th>Total</th><th>Status</th><th></th></tr>
+{% for b in items %}<tr><td><a href="{{ url_for('web.ticket', pnr=b.id) }}">{{ b.id }}</a></td><td>{{ b.contact_email }}<br>{{ b.contact_phone }}</td><td>{{ b.source }} → {{ b.destination }}<br>{{ b.departs|when }}</td><td>{{ b.seats|join(', ') }}</td><td>₹{{ b.total }}</td><td><span class="tag {{ b.status }}">{{ b.status }}</span></td>
+<td>{% if b.status == 'confirmed' %}<form method="post" action="{{ url_for('admin.booking_status', pnr=b.id) }}" class="actions" data-confirm="Change booking status?"><input type="hidden" name="csrf" value="{{ csrf_token() }}"><select name="status"><option value="cancelled">Cancel</option><option value="completed">Completed</option></select><button class="btn small">Apply</button></form>{% endif %}</td></tr>
+{% else %}<tr><td colspan="7">No bookings.</td></tr>{% endfor %}</table></div>
+{% endblock %}

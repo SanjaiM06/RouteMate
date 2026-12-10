@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block body %}
+<h2>Passenger details</h2>
+<p>{{ seats|length }} passenger{{ 's' if seats|length > 1 }}</p>
+<p class="flash">Seats held for you: <strong id="timer" data-expires="{{ expires }}"></strong></p>
+<form method="post" class="card" data-once>
+  <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+  {% for s in seats %}
+  <fieldset><legend>Seat {{ s }}{% if s in trip.bus.ladies_seats %} (women only){% endif %}</legend>
+    <input type="hidden" name="seat" value="{{ s }}">
+    <label>Name<input name="name" required maxlength="80"></label>
+    <label>Age<input name="age" type="number" min="1" max="110" required></label>
+    <label>Gender<select name="gender" required><option value="">Select</option><option value="female">Female</option>{% if s not in trip.bus.ladies_seats %}<option value="male">Male</option>{% endif %}</select></label>
+  </fieldset>
+  {% endfor %}
+  <label>Boarding point<select name="boarding">{% for p in trip.route.boarding_points %}<option>{{ p }}</option>{% endfor %}</select></label>
+  <label>Dropping point<select name="dropping">{% for p in trip.route.dropping_points %}<option>{{ p }}</option>{% endfor %}</select></label>
+  <label>Phone<input name="phone" required value="{{ g.user.phone }}"></label>
+  <label>Email<input type="email" name="email" required value="{{ g.user.email }}"></label>
+  <label class="check"><input type="checkbox" name="voice_opt_in" value="yes"> Call me before arrival</label>
+  <p><strong>Total ₹{{ trip.schedule.fare * seats|length }}</strong> · pay at boarding</p>
+  <button class="btn">Review booking</button>
+</form>
+{% endblock %}

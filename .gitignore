@@ -1,0 +1,10 @@
+.env
+serviceAccountKey.json
+*serviceAccount*.json
+venv/
+__pycache__/
+.pytest_cache/
+*.log
+secrets/
+
+secrets/

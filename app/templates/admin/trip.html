@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block body %}{% include "admin/nav.html" %}
+<h2>{{ trip.bus.name }} · {{ trip.route.source }} → {{ trip.route.destination }}</h2>
+<form class="filters"><input type="date" name="date" value="{{ date }}"><button class="btn small">Show date</button></form>
+<p>{{ trip.available }} of {{ trip.bus.total_seats }} seats available. Click a free seat to block it; click a blocked (✕) seat to release it.</p>
+<form method="post" class="card">
+  <input type="hidden" name="csrf" value="{{ csrf_token() }}"><input type="hidden" name="date" value="{{ date }}">
+  {% for row in rows %}<div class="row">{% for s in row %}{% if s %}{% set t = trip.taken.get(s) %}
+    <button name="seat" value="{{ s }}" class="seat {% if t %}{{ 'female' if t.gender=='female' else 'taken' }}{% endif %}" {% if t and not t.blocked %}disabled title="{{ t.pnr or 'held' }}"{% endif %}>{{ '✕' if t and t.blocked else s }}</button>
+  {% else %}<span class="aisle"></span>{% endif %}{% endfor %}</div>{% endfor %}
+</form>
+{% endblock %}

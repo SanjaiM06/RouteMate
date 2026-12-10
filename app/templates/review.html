@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block body %}
+<h2>Booking summary</h2>
+<div class="card">
+  <p><strong>{{ b.source }} → {{ b.destination }}</strong>{% if b.demo %} <span class="tag demo">DEMO</span>{% endif %}<br>{{ b.bus_name }} · {{ b.bus_type }}</p>
+  <p>Departs {{ b.departs|when }}<br>Arrives {{ b.arrives|when }}<br>Board: {{ b.boarding }} · Drop: {{ b.dropping }}</p>
+  <div class="scroll"><table><tr><th>Seat</th><th>Name</th><th>Age</th><th>Gender</th></tr>
+  {% for p in b.passengers %}<tr><td>{{ p.seat }}</td><td>{{ p.name }}</td><td>{{ p.age }}</td><td>{{ p.gender }}</td></tr>{% endfor %}</table></div>
+  <p>{{ b.contact_email }} · {{ b.contact_phone }}{% if b.voice_opt_in %} · arrival call requested{% endif %}</p>
+  <p>{{ b.passengers|length }} passenger(s) × ₹{{ (b.total / b.passengers|length)|int }} = <strong class="fare">₹{{ b.total }}</strong> · pay at boarding</p>
+</div>
+<form method="post" action="{{ url_for('web.passengers', sid=sid, date=date) }}" data-once class="actions">
+  {% for k, val in form.items(multi=True) if k not in ('step',) %}<input type="hidden" name="{{ k }}" value="{{ val }}">{% endfor %}
+  <input type="hidden" name="step" value="confirm">
+  <button class="btn">Confirm booking</button>
+  <a href="{{ url_for('web.seats', sid=sid, date=date) }}">Change seats</a>
+</form>
+{% endblock %}

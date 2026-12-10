@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="card ticket">
+  <div>
+    <h2>{{ b.source }} → {{ b.destination }}</h2>
+    <p>PNR <strong>{{ b.id }}</strong> <span class="tag {{ b.status }}">{{ b.status }}</span>{% if b.demo %} <span class="tag demo">DEMO</span>{% endif %}</p>
+    <p>{{ b.bus_name }} · {{ b.bus_number }} · {{ b.bus_type }}</p>
+    <p>Departs {{ b.departs|when }}<br>Arrives {{ b.arrives|when }}</p>
+    <p>Board: {{ b.boarding }}<br>Drop: {{ b.dropping }}</p>
+    <ul>{% for p in b.passengers %}<li>Seat {{ p.seat }}: {{ p.name }}, {{ p.age }}, {{ p.gender }}</li>{% endfor %}</ul>
+    <p><strong>₹{{ b.total }}</strong> · pay at boarding</p>
+    <p class="muted">Ticket email: {{ b.email_status|replace('_', ' ') }}</p>
+  </div>
+  <img src="{{ url_for('web.ticket_qr', pnr=b.id) }}" alt="Ticket QR code" width="200">
+</div>
+<p class="actions"><a class="btn" href="{{ url_for('web.ticket_pdf', pnr=b.id) }}">Download PDF</a>
+{% if can_complete and g.user.id == b.uid %}<form method="post" action="{{ url_for('web.complete', pnr=b.id) }}" data-confirm="Have you reached your destination?"><input type="hidden" name="csrf" value="{{ csrf_token() }}"><button class="btn">I've reached</button></form>{% endif %}
+{% if b.status == 'confirmed' and b.email_status != 'sent' %}<form method="post" action="{{ url_for('web.resend_email', pnr=b.id) }}"><input type="hidden" name="csrf" value="{{ csrf_token() }}"><button class="btn ghost">Send ticket email</button></form>{% endif %}
+{% if can_cancel and g.user.id == b.uid %}<form method="post" action="{{ url_for('web.cancel', pnr=b.id) }}" data-confirm="Cancel this booking?"><input type="hidden" name="csrf" value="{{ csrf_token() }}"><button class="btn ghost">Cancel booking</button></form>{% endif %}</p>
+{% endblock %}

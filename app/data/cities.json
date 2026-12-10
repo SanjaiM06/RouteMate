@@ -1,0 +1,418 @@
+[
+ {
+  "name": "Trichy",
+  "aliases": [
+   "Tiruchirappalli",
+   "Tiruchi"
+  ]
+ },
+ {
+  "name": "Thanjavur",
+  "aliases": [
+   "Tanjore"
+  ]
+ },
+ {
+  "name": "Thoothukudi",
+  "aliases": [
+   "Tuticorin"
+  ]
+ },
+ {
+  "name": "Tirunelveli",
+  "aliases": [
+   "Nellai"
+  ]
+ },
+ {
+  "name": "Tiruppur",
+  "aliases": [
+   "Tirupur"
+  ]
+ },
+ {
+  "name": "Tiruvannamalai",
+  "aliases": []
+ },
+ {
+  "name": "Tiruvarur",
+  "aliases": [
+   "Thiruvarur"
+  ]
+ },
+ {
+  "name": "Tiruchendur",
+  "aliases": []
+ },
+ {
+  "name": "Tindivanam",
+  "aliases": []
+ },
+ {
+  "name": "Theni",
+  "aliases": []
+ },
+ {
+  "name": "Tenkasi",
+  "aliases": []
+ },
+ {
+  "name": "Tambaram",
+  "aliases": []
+ },
+ {
+  "name": "Tiruvallur",
+  "aliases": []
+ },
+ {
+  "name": "Tirupattur",
+  "aliases": []
+ },
+ {
+  "name": "Thiruthani",
+  "aliases": []
+ },
+ {
+  "name": "Chennai",
+  "aliases": [
+   "Madras"
+  ]
+ },
+ {
+  "name": "Coimbatore",
+  "aliases": [
+   "Kovai"
+  ]
+ },
+ {
+  "name": "Madurai",
+  "aliases": []
+ },
+ {
+  "name": "Salem",
+  "aliases": []
+ },
+ {
+  "name": "Erode",
+  "aliases": []
+ },
+ {
+  "name": "Vellore",
+  "aliases": []
+ },
+ {
+  "name": "Dindigul",
+  "aliases": []
+ },
+ {
+  "name": "Karur",
+  "aliases": []
+ },
+ {
+  "name": "Namakkal",
+  "aliases": []
+ },
+ {
+  "name": "Perambalur",
+  "aliases": []
+ },
+ {
+  "name": "Ariyalur",
+  "aliases": []
+ },
+ {
+  "name": "Pudukkottai",
+  "aliases": []
+ },
+ {
+  "name": "Karaikudi",
+  "aliases": []
+ },
+ {
+  "name": "Sivaganga",
+  "aliases": []
+ },
+ {
+  "name": "Ramanathapuram",
+  "aliases": []
+ },
+ {
+  "name": "Rameswaram",
+  "aliases": []
+ },
+ {
+  "name": "Virudhunagar",
+  "aliases": []
+ },
+ {
+  "name": "Sivakasi",
+  "aliases": []
+ },
+ {
+  "name": "Rajapalayam",
+  "aliases": []
+ },
+ {
+  "name": "Nagercoil",
+  "aliases": []
+ },
+ {
+  "name": "Kanyakumari",
+  "aliases": []
+ },
+ {
+  "name": "Kumbakonam",
+  "aliases": []
+ },
+ {
+  "name": "Mayiladuthurai",
+  "aliases": []
+ },
+ {
+  "name": "Nagapattinam",
+  "aliases": []
+ },
+ {
+  "name": "Velankanni",
+  "aliases": []
+ },
+ {
+  "name": "Chidambaram",
+  "aliases": []
+ },
+ {
+  "name": "Cuddalore",
+  "aliases": []
+ },
+ {
+  "name": "Villupuram",
+  "aliases": [
+   "Viluppuram"
+  ]
+ },
+ {
+  "name": "Kallakurichi",
+  "aliases": []
+ },
+ {
+  "name": "Krishnagiri",
+  "aliases": []
+ },
+ {
+  "name": "Hosur",
+  "aliases": []
+ },
+ {
+  "name": "Dharmapuri",
+  "aliases": []
+ },
+ {
+  "name": "Kanchipuram",
+  "aliases": []
+ },
+ {
+  "name": "Chengalpattu",
+  "aliases": []
+ },
+ {
+  "name": "Mahabalipuram",
+  "aliases": []
+ },
+ {
+  "name": "Ooty",
+  "aliases": [
+   "Udhagamandalam"
+  ]
+ },
+ {
+  "name": "Coonoor",
+  "aliases": []
+ },
+ {
+  "name": "Pollachi",
+  "aliases": []
+ },
+ {
+  "name": "Palani",
+  "aliases": []
+ },
+ {
+  "name": "Kodaikanal",
+  "aliases": []
+ },
+ {
+  "name": "Mettupalayam",
+  "aliases": []
+ },
+ {
+  "name": "Ranipet",
+  "aliases": []
+ },
+ {
+  "name": "Ambur",
+  "aliases": []
+ },
+ {
+  "name": "Vaniyambadi",
+  "aliases": []
+ },
+ {
+  "name": "Manapparai",
+  "aliases": []
+ },
+ {
+  "name": "Musiri",
+  "aliases": []
+ },
+ {
+  "name": "Thuraiyur",
+  "aliases": []
+ },
+ {
+  "name": "Pattukkottai",
+  "aliases": []
+ },
+ {
+  "name": "Aranthangi",
+  "aliases": []
+ },
+ {
+  "name": "Gobichettipalayam",
+  "aliases": []
+ },
+ {
+  "name": "Sathyamangalam",
+  "aliases": []
+ },
+ {
+  "name": "Puducherry",
+  "aliases": [
+   "Pondicherry"
+  ]
+ },
+ {
+  "name": "Karaikal",
+  "aliases": []
+ },
+ {
+  "name": "Bengaluru",
+  "aliases": [
+   "Bangalore"
+  ]
+ },
+ {
+  "name": "Mysuru",
+  "aliases": [
+   "Mysore"
+  ]
+ },
+ {
+  "name": "Mangaluru",
+  "aliases": [
+   "Mangalore"
+  ]
+ },
+ {
+  "name": "Hubballi",
+  "aliases": [
+   "Hubli"
+  ]
+ },
+ {
+  "name": "Hyderabad",
+  "aliases": []
+ },
+ {
+  "name": "Vijayawada",
+  "aliases": []
+ },
+ {
+  "name": "Visakhapatnam",
+  "aliases": [
+   "Vizag"
+  ]
+ },
+ {
+  "name": "Tirupati",
+  "aliases": []
+ },
+ {
+  "name": "Nellore",
+  "aliases": []
+ },
+ {
+  "name": "Kurnool",
+  "aliases": []
+ },
+ {
+  "name": "Kochi",
+  "aliases": [
+   "Cochin",
+   "Ernakulam"
+  ]
+ },
+ {
+  "name": "Thiruvananthapuram",
+  "aliases": [
+   "Trivandrum"
+  ]
+ },
+ {
+  "name": "Kozhikode",
+  "aliases": [
+   "Calicut"
+  ]
+ },
+ {
+  "name": "Thrissur",
+  "aliases": []
+ },
+ {
+  "name": "Palakkad",
+  "aliases": []
+ },
+ {
+  "name": "Kollam",
+  "aliases": []
+ },
+ {
+  "name": "Kottayam",
+  "aliases": []
+ },
+ {
+  "name": "Munnar",
+  "aliases": []
+ },
+ {
+  "name": "Mumbai",
+  "aliases": []
+ },
+ {
+  "name": "Pune",
+  "aliases": []
+ },
+ {
+  "name": "Goa",
+  "aliases": [
+   "Panaji"
+  ]
+ },
+ {
+  "name": "Delhi",
+  "aliases": [
+   "New Delhi"
+  ]
+ },
+ {
+  "name": "Kolkata",
+  "aliases": []
+ },
+ {
+  "name": "Ahmedabad",
+  "aliases": []
+ },
+ {
+  "name": "Jaipur",
+  "aliases": []
+ }
+]

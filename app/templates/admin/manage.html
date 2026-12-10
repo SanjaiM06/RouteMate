@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block body %}{% include "admin/nav.html" %}
+{% set e = edit or {} %}
+<form method="post" class="card form-grid">
+  <h3>{{ 'Edit' if edit else 'Add' }} {{ {'buses':'bus','routes':'route','schedules':'schedule'}[kind] }}</h3>
+  <input type="hidden" name="csrf" value="{{ csrf_token() }}"><input type="hidden" name="id" value="{{ e.id or '' }}">
+  {% if kind == 'buses' %}
+    <label>Name<input name="name" required value="{{ e.name or '' }}"></label>
+    <label>Number<input name="number" required value="{{ e.number or '' }}"></label>
+    <label>AC<select name="ac"><option value="yes">AC</option><option value="no" {% if edit and not e.ac %}selected{% endif %}>Non-AC</option></select></label>
+    <label>Seat type<select name="seat_type"><option>seater</option><option {% if e.seat_type=='sleeper' %}selected{% endif %}>sleeper</option></select></label>
+    <label>Total seats<input type="number" name="total_seats" min="4" max="60" required value="{{ e.total_seats or 40 }}"></label>
+    <label>Women-only seats (comma separated)<input name="ladies_seats" value="{{ (e.ladies_seats or [])|join(',') }}"></label>
+    <label>Amenities (comma separated)<input name="amenities" value="{{ (e.amenities or [])|join(', ') }}"></label>
+  {% elif kind == 'routes' %}
+    <label>Source<input name="source" required value="{{ e.source or '' }}"></label>
+    <label>Destination<input name="destination" required value="{{ e.destination or '' }}"></label>
+    <label>Distance (km)<input type="number" name="distance_km" min="1" required value="{{ e.distance_km or '' }}"></label>
+    <label>Boarding points (comma separated)<input name="boarding_points" required value="{{ (e.boarding_points or [])|join(', ') }}"></label>
+    <label>Dropping points (comma separated)<input name="dropping_points" required value="{{ (e.dropping_points or [])|join(', ') }}"></label>
+  {% else %}
+    <label>Bus<select name="bus_id">{% for id, n in buses.items() %}<option value="{{ id }}" {% if e.bus_id==id %}selected{% endif %}>{{ n }}</option>{% endfor %}</select></label>
+    <label>Route<select name="route_id">{% for id, n in routes.items() %}<option value="{{ id }}" {% if e.route_id==id %}selected{% endif %}>{{ n }}</option>{% endfor %}</select></label>
+    <label>Departure<input type="time" name="departure" required value="{{ e.departure or '' }}"></label>
+    <label>Arrival<input type="time" name="arrival" required value="{{ e.arrival or '' }}"></label>
+    <label>Arrives after (days)<input type="number" name="arrival_day_offset" min="0" max="3" value="{{ e.arrival_day_offset or 0 }}"></label>
+    <label>Fare (₹)<input type="number" name="fare" min="1" required value="{{ e.fare or '' }}"></label>
+    <label>One date only (optional)<input type="date" name="date" value="{{ e.date or '' }}"></label>
+    <label>Status<select name="active"><option value="yes">Active</option><option value="no" {% if edit and not e.active %}selected{% endif %}>Inactive</option></select></label>
+    <fieldset class="days"><legend>Running days (ignored if a date is set)</legend>{% for d in days %}<label class="check"><input type="checkbox" name="days" value="{{ d }}" {% if not edit or d in e.days %}checked{% endif %}>{{ d }}</label>{% endfor %}</fieldset>
+  {% endif %}
+  <button class="btn">Save</button>
+</form>
+<div class="card scroll"><table>
+{% for i in items %}<tr>
+  <td>{% if kind == 'buses' %}<b>{{ i.name }}</b> {{ i.number }} · {{ 'AC' if i.ac else 'Non-AC' }} {{ i.seat_type }} · {{ i.total_seats }} seats
+      {% elif kind == 'routes' %}<b>{{ i.source }} → {{ i.destination }}</b> · {{ i.distance_km }} km · from {{ i.boarding_points|join(', ') }}
+      {% else %}<b>{{ buses.get(i.bus_id) }}</b> · {{ routes.get(i.route_id) }} · {{ i.departure }}–{{ i.arrival }} · ₹{{ i.fare }} · {{ i.days|join(' ') }}{% if i.date %} · only {{ i.date }}{% endif %}{% if not i.active %} <span class="tag">inactive</span>{% endif %}{% endif %}{% if i.demo %} <span class="tag demo">DEMO</span>{% endif %}</td>
+  <td class="actions">{% if kind == 'schedules' %}<a href="{{ url_for('admin.trip_seats', sid=i.id, date=i.date or None) }}">Seats</a>{% endif %}<a href="{{ url_for('admin.manage', kind=kind, edit=i.id) }}">Edit</a>
+    <form method="post" action="{{ url_for('admin.delete', kind=kind, key=i.id) }}" data-confirm="Delete this item?"><input type="hidden" name="csrf" value="{{ csrf_token() }}"><button class="link">Delete</button></form></td>
+</tr>{% else %}<tr><td>Nothing added yet.</td></tr>{% endfor %}
+</table></div>
+{% endblock %}

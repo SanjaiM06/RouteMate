@@ -1,0 +1,6 @@
+<nav class="tabs">
+  <a href="{{ url_for('admin.dashboard') }}">Dashboard</a>
+  {% for k in ['buses','routes','schedules'] %}<a href="{{ url_for('admin.manage', kind=k) }}">{{ k|title }}</a>{% endfor %}
+  <a href="{{ url_for('admin.bookings') }}">Bookings</a>
+  <a href="{{ url_for('admin.customers') }}">Customers</a>
+</nav>

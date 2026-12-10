@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block body %}
+{% for title, items in [('Upcoming journeys', upcoming), ('History', past)] %}
+<h2>{{ title }}</h2>
+{% for b in items %}<a class="card trip" href="{{ url_for('web.ticket', pnr=b.id) }}">
+  <div><h3>{{ b.source }} → {{ b.destination }}</h3><p>{{ b.departs|when }}</p></div>
+  <div>PNR {{ b.id }}<p>Seats {{ b.seats|join(', ') }}</p></div>
+  <div class="right"><strong>₹{{ b.total }}</strong><p><span class="tag {{ b.status }}">{{ b.status }}</span></p></div></a>
+{% else %}<p class="muted">Nothing here yet.</p>{% endfor %}
+{% endfor %}
+{% endblock %}

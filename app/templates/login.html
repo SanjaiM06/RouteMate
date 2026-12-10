@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="card narrow">
+  {% if not fb.apiKey %}<p class="error">Login is not configured yet. Add the Firebase web config to .env.</p>{% endif %}
+  <h2>Welcome to RouteMate</h2>
+  <form id="auth-form">
+    <label id="name-field" hidden>Name<input name="name" maxlength="80"></label>
+    <label>Email<input type="email" name="email" required></label>
+    <label>Password<input type="password" name="password" minlength="6" required></label>
+    <p id="auth-msg" class="error"></p>
+    <button class="btn" id="submit" {% if not fb.apiKey %}disabled{% endif %}>Login</button>
+  </form>
+  <p><button class="link" id="toggle">New here? Create account</button><br><button class="link" id="reset">Forgot password?</button></p>
+</div>
+{% endblock %}
+{% block scripts %}
+<script type="application/json" id="fb-config">{{ fb|tojson }}</script>
+<script type="module" src="{{ url_for('static', filename='auth.js') }}"></script>
+{% endblock %}

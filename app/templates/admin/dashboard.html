@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% macro chart(title, rows, field) %}
+<div class="card"><h3>{{ title }}</h3>
+  {% set top = [rows|map(attribute=field)|max, 1]|max %}
+  <div class="bars">{% for r in rows %}<div><b>{{ r[field] }}</b>
+    <svg viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true"><rect x="0" width="10" y="{{ 100 - r[field] * 100 / top }}" height="{{ r[field] * 100 / top }}"/></svg>
+    <span>{{ r.label }}</span></div>{% endfor %}</div></div>
+{% endmacro %}
+{% block body %}{% include "admin/nav.html" %}
+<div class="grid four">{% for k, val in stats.items() %}<div class="card stat"><span>{{ k }}</span><strong>{{ val }}</strong></div>{% endfor %}</div>
+<div class="grid charts">{{ chart('Bookings, last 7 days', week, 'count') }}{{ chart('Booked value (Rs.), last 7 days', week, 'value') }}</div>
+<h2>Recent bookings</h2>
+<div class="card scroll"><table><tr><th>PNR</th><th>Route</th><th>Date</th><th>Total</th><th>Status</th></tr>
+{% for b in recent %}<tr><td><a href="{{ url_for('web.ticket', pnr=b.id) }}">{{ b.id }}</a></td><td>{{ b.source }} → {{ b.destination }}</td><td>{{ b.date }}</td><td>₹{{ b.total }}</td><td><span class="tag {{ b.status }}">{{ b.status }}</span></td></tr>{% else %}<tr><td colspan="5">No real bookings yet.</td></tr>{% endfor %}</table></div>
+<h2>Demo data <span class="tag demo">DEMO</span></h2>
+<p class="muted">Sample records for demonstrations. They are never counted in the numbers above.</p>
+{% if has_demo %}
+<div class="grid four">{% for k, val in demo_stats.items() %}<div class="card stat"><span>Demo: {{ k }}</span><strong>{{ val }}</strong></div>{% endfor %}</div>
+<div class="grid charts">{{ chart('Demo bookings, last 7 days', demo_week, 'count') }}{{ chart('Demo value (Rs.)', demo_week, 'value') }}</div>
+<form method="post" action="{{ url_for('admin.demo_data', action='remove') }}" data-confirm="Remove all demo buses, routes, schedules and bookings (including test bookings made on demo buses)?"><input type="hidden" name="csrf" value="{{ csrf_token() }}"><button class="btn ghost">Remove demo data</button></form>
+{% else %}
+<form method="post" action="{{ url_for('admin.demo_data', action='add') }}"><input type="hidden" name="csrf" value="{{ csrf_token() }}"><button class="btn">Add demo data</button></form>
+{% endif %}
+{% endblock %}

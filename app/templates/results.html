@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block body %}
+<h2>{{ src|title }} → {{ dst|title }} <small>{{ date }}</small></h2>
+<form class="filters" action="{{ url_for('web.search') }}">
+  <input type="hidden" name="source" value="{{ src }}"><input type="hidden" name="destination" value="{{ dst }}"><input type="hidden" name="date" value="{{ date }}">
+  <select name="ac"><option value="">AC + Non-AC</option><option value="yes" {% if ac=='yes' %}selected{% endif %}>AC</option><option value="no" {% if ac=='no' %}selected{% endif %}>Non-AC</option></select>
+  <select name="type"><option value="">All seat types</option><option value="seater" {% if kind=='seater' %}selected{% endif %}>Seater</option><option value="sleeper" {% if kind=='sleeper' %}selected{% endif %}>Sleeper</option></select>
+  <button class="btn small">Apply</button>
+</form>
+{% for t in trips %}
+<article class="card trip">
+  <div><h3>{{ t.bus.name }} {% if t.bus.demo %}<span class="tag demo">DEMO</span>{% endif %}</h3><p>{{ 'AC' if t.bus.ac else 'Non-AC' }} {{ t.bus.seat_type|title }}</p>
+    {% for a in t.bus.amenities %}<span class="tag">{{ a }}</span>{% endfor %}</div>
+  <div><strong>{{ t.departs.strftime('%H:%M') }} → {{ t.arrives.strftime('%H:%M') }}</strong><p>{{ t.duration }} · arrives {{ t.arrives.strftime('%d %b') }}</p></div>
+  <div class="right"><strong class="fare">₹{{ t.schedule.fare }}</strong><p>{{ t.available }} seats left</p>
+    {% if t.available %}<a class="btn small" href="{{ url_for('web.seats', sid=t.schedule.id, date=date) }}">View seats</a>{% else %}<span class="tag">Sold out</span>{% endif %}</div>
+</article>
+{% else %}<div class="card">No buses found. Try another date or route.</div>{% endfor %}
+{% endblock %}

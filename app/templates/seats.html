@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block body %}
+<h2>{{ trip.bus.name }} · {{ trip.route.source }} → {{ trip.route.destination }}</h2>
+<p>{{ trip.departs.strftime('%d %b %Y, %H:%M') }} · ₹{{ trip.schedule.fare }} per seat</p>
+<div class="grid two">
+  <div class="card">
+    <div id="seatmap" data-base="{{ url_for('web.seats', sid=sid, date=trip.date) }}" data-fare="{{ trip.schedule.fare }}">
+      {% for row in rows %}<div class="row">{% for s in row %}{% if s %}
+        {% set t = trip.taken.get(s) %}
+        <button type="button" data-seat="{{ s }}"
+          class="seat {% if s in trip.bus.ladies_seats %}ladies{% endif %} {% if t and not (t.status=='locked' and t.uid==uid) %}{{ 'female' if t.gender=='female' else 'taken' }}{% endif %}"
+          {% if t and not (t.status=='locked' and t.uid==uid) %}disabled{% endif %}>{{ s }}</button>
+      {% else %}<span class="aisle"></span>{% endif %}{% endfor %}</div>{% endfor %}
+    </div>
+  </div>
+  <div class="card">
+    <h3>Your selection</h3>
+    <p id="summary">No seats selected</p>
+    <p id="seat-error" class="error"></p>
+    <button id="continue" class="btn" disabled>Continue</button>
+    <p class="legend"><i class="seat"></i> Free <i class="seat selected"></i> Selected <i class="seat ladies"></i> Women only <i class="seat female"></i> Booked (woman) <i class="seat taken"></i> Booked</p>
+  </div>
+</div>
+{% endblock %}

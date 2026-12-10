@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block body %}
+<section class="hero">
+  <h1>Your next journey starts here</h1>
+  <p>Search buses, pick your seat and get your ticket in minutes.</p>
+  <form class="search card" action="{{ url_for('web.search') }}">
+    <label>From<input name="source" data-city required autocomplete="off" placeholder="Type a city"></label>
+    <label>To<input name="destination" data-city required autocomplete="off" placeholder="Type a city"></label>
+    <label>Date<input type="date" name="date" min="{{ today }}" value="{{ today }}" required></label>
+    <button class="btn">Search buses</button>
+  </form>
+</section>
+<div class="grid three">
+  <div class="card"><h3>Live seats</h3><p>Seats are held for 8 minutes while you fill in details.</p></div>
+  <div class="card"><h3>Women-friendly</h3><p>Ladies seats and adjacent-seat protection.</p></div>
+  <div class="card"><h3>QR tickets</h3><p>Download your PDF ticket any time.</p></div>
+</div>
+{% endblock %}
